@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# 📖 FE用語コレクター
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+基礎情報技術者試験対策のための、**ガチャ形式PWA学習アプリ**です。
 
-Currently, two official plugins are available:
+## 🎮 特徴
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **ガチャ演出でIT用語を収集** — パックを開封してカードをコレクション
+- **160語以上のIT用語** — ハードウェア、ソフトウェア、ネットワーク、セキュリティ、DB、アルゴリズムなど網羅
+- **SRS（間隔反復学習）** — SM-2アルゴリズムで効率的に記憶定着
+- **PWA対応** — スマホにインストールしてオフラインでも学習可能
+- **サウンドエフェクト** — Web Audio APIによる軽量な効果音付き
+- **レアリティシステム** — Common / Rare / Epic の3段階
 
-## React Compiler
+## 🚀 技術スタック
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **フロントエンド**: React + TypeScript + Vite
+- **スタイリング**: Tailwind CSS
+- **データベース**: Dexie.js (IndexedDB)
+- **PWA**: vite-plugin-pwa (Workbox)
+- **テスト**: Vitest
 
-## Expanding the ESLint configuration
+## 📦 セットアップ
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🌐 デプロイ
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Vercelへのデプロイ:
+1. [Vercel](https://vercel.com) にGitHubアカウントでログイン
+2. 「Import Project」→ このリポジトリを選択
+3. Framework Preset: **Vite** を選択
+4. 「Deploy」をクリック
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📱 スマホでの使い方
+
+デプロイ後のURLをスマホのブラウザで開き、「ホーム画面に追加」でPWAとしてインストールできます。
