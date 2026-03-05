@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+/* === カスタムCSS変数 === */
+:root {
+  --color-bg-primary: #0b1120;
+  --color-bg-secondary: #162032;
+  --color-bg-card: #1e2d45;
+  --color-bg-card-hover: #253753;
+  --color-accent: #818cf8;
+  --color-accent-light: #a5b4fc;
+  --color-accent-dim: rgba(129, 140, 248, 0.15);
+  --color-success: #34d399;
+  --color-success-dim: rgba(52, 211, 153, 0.15);
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-border: #2d3f5e;
+  --color-border-strong: #475569;
+  --rarity-c: #94a3b8;
+  --rarity-r: #60a5fa;
+  --rarity-e: #c084fc;
+  /* セーフエリア */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* === ベーススタイル === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* PWAスタンドアロンのセーフエリア対応 */
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* === セレクション === */
+::selection {
+  background: rgba(129, 140, 248, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* === スクロールバー === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* ===== アニメーション ===== */
+
+@keyframes pack-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(129, 140, 248, 0.8), 0 0 80px rgba(129, 140, 248, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.3);
+  }
+}
+
+@keyframes card-reveal {
+  0% {
+    transform: scale(0.3) rotateY(180deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.05) rotateY(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes collect-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.15);
+  }
+
+  70% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes stage-up {
+  0% {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.3) rotate(10deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-pack-glow {
+  animation: pack-glow 2s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: card-reveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-collect-pop {
+  animation: collect-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-stage-up {
+  animation: stage-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+/* === レアリティ別カードの輝き === */
+.rarity-C {
+  border-color: var(--rarity-c);
+}
+
+.rarity-R {
+  border-color: var(--rarity-r);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.25);
+}
+
+.rarity-E {
+  border-color: var(--rarity-e);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.35);
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, rgba(192, 132, 252, 0.08) 100%) !important;
+}
+
+/* === ステージインジケーター === */
+.stage-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.stage-dot.active {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.6);
+}
+
+.stage-dot.inactive {
+  background-color: var(--color-border);
+}
+
+/* === ほんのり達成バッジ === */
+.achievement-badge {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.15), rgba(52, 211, 153, 0.15));
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  color: var(--color-accent-light);
+  backdrop-filter: blur(8px);
+}
+
+/* === フラッシュカード === */
+.flashcard {
+  perspective: 1000px;
+  min-height: 200px;
+}
+
+.flashcard-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* === ボトムナビ === */
+.bottom-nav {
+  backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(11, 17, 32, 0.88);
+  border-top: 1px solid rgba(45, 63, 94, 0.6);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* === 検索ボックス === */
+.search-input {
+  background: var(--color-bg-secondary);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* === プログレスバー === */
+.progress-bar-track {
+  height: 6px;
+  background: var(--color-bg-card);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+  border-radius: 999px;
+  transition: width 0.5s ease-out;
+}
+
+/* === 評価ボタン === */
+.review-btn {
+  border-radius: 14px;
+  padding: 16px 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  border: none;
+  color: white;
+  flex: 1;
+  min-height: 56px;
+  letter-spacing: 0.02em;
+}
+
+.review-btn:active {
+  transform: scale(0.92);
+  filter: brightness(0.9);
+}
+
+.review-btn.again {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.review-btn.hard {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.review-btn.good {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.review-btn.easy {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+/* === カテゴリカード === */
+.category-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.category-card:active {
+  transform: scale(0.97);
+}
+
+/* === ガラス風カード === */
+.glass-card {
+  background: linear-gradient(135deg, rgba(22, 32, 50, 0.8), rgba(30, 45, 69, 0.6));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(45, 63, 94, 0.5);
+  border-radius: 16px;
+}
+
+/* === シマー（読み込みアニメーション） === */
+.shimmer {
+  background: linear-gradient(90deg,
+      var(--color-bg-secondary) 25%,
+      var(--color-bg-card) 50%,
+      var(--color-bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* === ヒーロー統計バー === */
+.hero-stats {
+  background: linear-gradient(135deg, var(--color-bg-secondary), rgba(129, 140, 248, 0.08));
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+/* === タップ領域の最小サイズ保証（モバイル） === */
+button,
+a,
+[role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* === Apple PWAステータスバー === */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
